@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ['*']
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore Dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Pack Library
+        run: dotnet pack ./AssetRipper.Conversions.UnityCrunch/AssetRipper.Conversions.UnityCrunch.csproj --configuration Release --no-build --output ./artifacts
+
+      - name: Upload NuGet Packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: NuGet-Packages
+          path: ./artifacts/*.nupkg
+          if-no-files-found: error
+
+      - name: NuGet login
+        if: github.ref_type == 'tag' && github.repository == 'AssetRipper/AssetRipper.Conversions.UnityCrunch'
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ds5678
+
+      - name: Push to NuGet.org
+        if: github.ref_type == 'tag' && github.repository == 'AssetRipper/AssetRipper.Conversions.UnityCrunch'
+        run: dotnet nuget push ./artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --skip-duplicate

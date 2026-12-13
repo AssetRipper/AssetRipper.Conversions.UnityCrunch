@@ -21,8 +21,8 @@ internal static partial class decode_alpha_selectors
 	{
 		StackFrame startFrame = StackFrameList.Current.New<LocalVariables>();
 		LocalVariables* localsPointer = startFrame.GetLocalsPointer<LocalVariables>();
-		localsPointer->field_0 = default(crnd_static_huffman_data_model);
-		localsPointer->field_1 = default(InlineArray64_SByte);
+		localsPointer->field_0 = default;
+		localsPointer->field_1 = default;
 		unchecked
 		{
 			start_decoding.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, buf_size: crn_packed_uint_3_ToUInt32.Invoke(&((crnd_crn_header*)((crnd_crn_unpacker*)@this)->m_pHeader)->m_alpha_selectors.m_size), pBuf: (byte*)((crnd_crn_unpacker*)@this)->m_pData + (uint)crn_packed_uint_3_ToUInt32.Invoke(&((crnd_crn_header*)((crnd_crn_unpacker*)@this)->m_pHeader)->m_alpha_selectors.m_ofs));
@@ -39,7 +39,7 @@ internal static partial class decode_alpha_selectors
 					{
 						for (int i = 0; (uint)i < 64u; i++)
 						{
-							sbyte b = (sbyte)((byte)((sbyte*)g_dxt5_from_linear.__pointer)[(uint)(i & 7)] | ((byte)((sbyte*)g_dxt5_from_linear.__pointer)[(uint)(i >>> 3)] << 3));
+							sbyte b = (sbyte)((byte)((sbyte*)g_dxt5_from_linear.Pointer)[(uint)(i & 7)] | ((byte)((sbyte*)g_dxt5_from_linear.Pointer)[(uint)(i >>> 3)] << 3));
 							((sbyte*)(&localsPointer->field_1))[(uint)i] = b;
 						}
 						int num2 = 0;

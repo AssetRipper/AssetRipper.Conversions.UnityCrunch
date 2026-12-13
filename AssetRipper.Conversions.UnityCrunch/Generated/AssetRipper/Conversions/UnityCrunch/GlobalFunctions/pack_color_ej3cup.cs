@@ -11,21 +11,21 @@ internal static partial class pack_color_ej3cup
 	[return: NativeType("unsigned short")]
 	public unsafe static short Invoke([NativeType("class crnd::color_quad<unsigned char, int> const &")] void* color, [NativeType("bool")] bool scaled, [NativeType("unsigned int")] int bias)
 	{
-		bool num = scaled;
+		bool b = scaled;
 		unchecked
 		{
-			int num2 = (byte)((anon_m9uqrv*)(&((crnd_color_quad*)color)->field))->field_0;
-			int num3 = (byte)((anon_m9uqrv*)(&((crnd_color_quad*)color)->field))->field_1;
-			int num4 = (byte)((anon_m9uqrv*)(&((crnd_color_quad*)color)->field))->field_2;
-			if (((num ? 1u : 0u) & 1u) == 1)
+			int num = (byte)((anon_m9uqrv*)(&((crnd_color_quad*)color)->field))->field_0;
+			int num2 = (byte)((anon_m9uqrv*)(&((crnd_color_quad*)color)->field))->field_1;
+			int num3 = (byte)((anon_m9uqrv*)(&((crnd_color_quad*)color)->field))->field_2;
+			if (b)
 			{
-				num2 = (int)((uint)(num2 * 31 + bias) / 255u);
-				num3 = (int)((uint)(num3 * 63 + bias) / 255u);
-				num4 = (int)((uint)(num4 * 31 + bias) / 255u);
+				num = (int)((uint)(num * 31 + bias) / 255u);
+				num2 = (int)((uint)(num2 * 63 + bias) / 255u);
+				num3 = (int)((uint)(num3 * 31 + bias) / 255u);
 			}
-			num2 = minimum.Invoke(num2, 31);
-			num3 = minimum.Invoke(num3, 63);
-			return (short)(minimum.Invoke(num4, 31) | (num3 << 5) | (num2 << 11));
+			num = minimum.Invoke(num, 31);
+			num2 = minimum.Invoke(num2, 63);
+			return (short)(minimum.Invoke(num3, 31) | (num2 << 5) | (num << 11));
 		}
 	}
 }

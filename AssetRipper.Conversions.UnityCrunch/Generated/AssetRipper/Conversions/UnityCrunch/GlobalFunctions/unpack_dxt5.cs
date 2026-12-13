@@ -38,7 +38,7 @@ internal static partial class unpack_dxt5
 					int num9 = 0;
 					while ((uint)num9 < (uint)num3)
 					{
-						b2 = (((b2 & 1) == 1 && (uint)num9 < (uint)output_width) ? ((sbyte)1) : ((sbyte)0));
+						b2 = ((b2 != 0 && (uint)num9 < (uint)output_width) ? ((sbyte)1) : ((sbyte)0));
 						if ((num8 & 1) == 0 && (num9 & 1) == 0)
 						{
 							b = (sbyte)decode.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, &((crnd_crn_unpacker*)@this)->m_reference_encoding_dm);
@@ -83,7 +83,7 @@ internal static partial class unpack_dxt5
 						}
 						int i2 = decode.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, &((crnd_crn_unpacker*)@this)->m_selector_delta_dm);
 						int num10 = decode.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, (byte*)(&((crnd_crn_unpacker*)@this)->m_selector_delta_dm) + sizeof(crnd_static_huffman_data_model));
-						if ((b2 & 1) == 1)
+						if (b2 != 0)
 						{
 							void* ptr3 = vector_unsigned_short_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_alpha_selectors, num10 * 3);
 							*(int*)ptr = (ushort)(*(short*)vector_unsigned_short_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_alpha_endpoints, num7)) | ((ushort)(*(short*)ptr3) << 16);

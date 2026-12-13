@@ -17,9 +17,9 @@ internal static partial class unpack_endpoint_38y887
 		{
 			if ((uint)index >= 2u)
 			{
-				crnd_assert.Invoke(String_6s4rgc.__pointer, String_vvx8bt.__pointer, 2821);
+				crnd_assert.Invoke(String_6s4rgc.Pointer, String_vvx8bt.Pointer, 2821);
 			}
-			unpack_color_gac4s5.Invoke(agg_result, (short)((endpoints >>> index * 16) & 0xFFFF), (b & 1) == 1, alpha);
+			unpack_color_gac4s5.Invoke(agg_result, (short)((endpoints >>> index * 16) & 0xFFFF), b != 0, alpha);
 		}
 	}
 }

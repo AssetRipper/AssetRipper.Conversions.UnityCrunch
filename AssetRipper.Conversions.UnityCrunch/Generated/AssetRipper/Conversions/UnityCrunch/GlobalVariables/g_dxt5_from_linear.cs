@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using AssetRipper.Conversions.UnityCrunch.Helpers;
 using AssetRipper.Conversions.UnityCrunch.InlineArrays;
 
@@ -7,23 +8,26 @@ namespace AssetRipper.Conversions.UnityCrunch.GlobalVariables;
 [DemangledName("unsigned char const *const crnd::g_dxt5_from_linear")]
 internal static partial class g_dxt5_from_linear
 {
-	public unsafe static InlineArray8_SByte* __pointer;
+	[FixedAddressValueType]
+	private static InlineArray8_SByte __value;
 
-	public unsafe static InlineArray8_SByte Value
+	public unsafe static InlineArray8_SByte* Pointer => unchecked((InlineArray8_SByte*)Unsafe.AsPointer(ref __value));
+
+	public static InlineArray8_SByte Value
 	{
 		get
 		{
-			return *__pointer;
+			return __value;
 		}
 		set
 		{
-			*__pointer = value;
+			__value = value;
 		}
 	}
 
 	unsafe static g_dxt5_from_linear()
 	{
-		__pointer = unchecked((InlineArray8_SByte*)PointerIndices.Register(NativeMemoryHelper.Allocate(sizeof(InlineArray8_SByte))));
 		Value = InlineArrayHelper.Create<InlineArray8_SByte, byte>(new byte[8] { 0, 2, 3, 4, 5, 6, 7, 1 });
+		PointerIndices.Register(Pointer);
 	}
 }

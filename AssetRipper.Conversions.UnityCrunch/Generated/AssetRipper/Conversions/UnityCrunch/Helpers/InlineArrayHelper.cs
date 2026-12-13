@@ -23,19 +23,30 @@ internal static partial class InlineArrayHelper
 
 	public static TBuffer Create<TBuffer, TElement>(ReadOnlySpan<TElement> contents) where TBuffer : struct, IInlineArray<TElement>
 	{
-		TBuffer buffer = default(TBuffer);
+		TBuffer buffer = default;
 		Initialize(ref buffer, contents);
 		return buffer;
 	}
 
 	public static TElement GetElement<TBuffer, TElement>(this ref TBuffer buffer, int index) where TBuffer : struct, IInlineArray<TElement>
 	{
+		if (TBuffer.Length == 0)
+		{
+			return Unsafe.Add(ref Unsafe.As<TBuffer, TElement>(ref buffer), index);
+		}
 		return buffer.AsReadOnlySpan<TBuffer, TElement>()[index];
 	}
 
 	public static void SetElement<TBuffer, TElement>(this ref TBuffer buffer, int index, TElement value) where TBuffer : struct, IInlineArray<TElement>
 	{
-		buffer.AsSpan<TBuffer, TElement>()[index] = value;
+		if (TBuffer.Length == 0)
+		{
+			Unsafe.Add(ref Unsafe.As<TBuffer, TElement>(ref buffer), index) = value;
+		}
+		else
+		{
+			buffer.AsSpan<TBuffer, TElement>()[index] = value;
+		}
 	}
 
 	public static bool Equals<TBuffer, TElement>(TBuffer x, TBuffer y) where TBuffer : struct, IInlineArray<TElement>
@@ -45,7 +56,7 @@ internal static partial class InlineArrayHelper
 
 	public static int GetHashCode<TBuffer, TElement>(this ref TBuffer buffer) where TBuffer : struct, IInlineArray<TElement>
 	{
-		HashCode hashCode = default(HashCode);
+		HashCode hashCode = default;
 		ReadOnlySpan<TElement> readOnlySpan = buffer.AsReadOnlySpan<TBuffer, TElement>();
 		for (int i = 0; i < readOnlySpan.Length; i = unchecked(i + 1))
 		{

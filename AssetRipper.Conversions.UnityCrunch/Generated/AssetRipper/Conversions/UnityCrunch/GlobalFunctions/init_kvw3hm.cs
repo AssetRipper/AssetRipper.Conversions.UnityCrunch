@@ -25,9 +25,9 @@ internal static partial class init_kvw3hm
 	{
 		StackFrame startFrame = StackFrameList.Current.New<LocalVariables>();
 		LocalVariables* localsPointer = startFrame.GetLocalsPointer<LocalVariables>();
-		localsPointer->field_0 = default(InlineArray16_Int32);
-		localsPointer->field_1 = default(InlineArray17_Int32);
-		localsPointer->field_2 = default(InlineArray17_Int32);
+		localsPointer->field_0 = default;
+		localsPointer->field_1 = default;
+		localsPointer->field_2 = default;
 		int num = table_bits;
 		bool flag;
 		unchecked
@@ -65,8 +65,8 @@ internal static partial class init_kvw3hm
 						num5 = maximum.Invoke(num5, j);
 						((int*)(&localsPointer->field_0))[(uint)(j - 1)] = num3;
 						((int*)(&((crnd_prefix_coding_decoder_tables*)@this)->m_max_codes))[(uint)(j - 1)] = num3 + num7 - 1;
-						int num8 = (((int*)(&((crnd_prefix_coding_decoder_tables*)@this)->m_max_codes))[(uint)(j - 1)] << 16 - j) | checked((1 << unchecked(16 - j)) - 1);
-						((int*)(&((crnd_prefix_coding_decoder_tables*)@this)->m_max_codes))[(uint)(j - 1)] = 1 + num8;
+						int num8 = ((int*)(&((crnd_prefix_coding_decoder_tables*)@this)->m_max_codes))[(uint)(j - 1)];
+						((int*)(&((crnd_prefix_coding_decoder_tables*)@this)->m_max_codes))[(uint)(j - 1)] = 1 + ((num8 << 16 - j) | ((1 << 16 - j) - 1));
 						((int*)(&((crnd_prefix_coding_decoder_tables*)@this)->m_val_ptrs))[(uint)(j - 1)] = num4;
 						((int*)(&localsPointer->field_2))[(uint)j] = num4;
 						num3 += num7;
@@ -111,12 +111,12 @@ internal static partial class init_kvw3hm
 					{
 						if (((int*)(&localsPointer->field_1))[(uint)num9] == 0)
 						{
-							crnd_assert.Invoke(String_ez6imn.__pointer, String_vvx8bt.__pointer, 1796);
+							crnd_assert.Invoke(String_ez6imn.Pointer, String_vvx8bt.Pointer, 1796);
 						}
 						int num10 = ((int*)(&localsPointer->field_2))[(uint)num9]++;
 						if ((uint)num10 >= (uint)num4)
 						{
-							crnd_assert.Invoke(String_zzatd6.__pointer, String_vvx8bt.__pointer, 1800);
+							crnd_assert.Invoke(String_zzatd6.Pointer, String_vvx8bt.Pointer, 1800);
 						}
 						((short*)((crnd_prefix_coding_decoder_tables*)@this)->m_sorted_symbol_order)[(uint)num10] = (short)k;
 					}
@@ -169,18 +169,18 @@ internal static partial class init_kvw3hm
 							int num17 = (ushort)((short*)((crnd_prefix_coding_decoder_tables*)@this)->m_sorted_symbol_order)[(uint)(num16 + m - num14)];
 							if ((byte)((sbyte*)pCodesizes)[(uint)num17] != l)
 							{
-								crnd_assert.Invoke(String_7anbbg.__pointer, String_vvx8bt.__pointer, 1838);
+								crnd_assert.Invoke(String_7anbbg.Pointer, String_vvx8bt.Pointer, 1838);
 							}
 							for (int n = 0; (uint)n < (uint)num13; n++)
 							{
 								int num18 = n + (m << num12);
 								if ((uint)num18 >= (uint)(1 << num))
 								{
-									crnd_assert.Invoke(String_g3mv3q.__pointer, String_vvx8bt.__pointer, 1843);
+									crnd_assert.Invoke(String_g3mv3q.Pointer, String_vvx8bt.Pointer, 1843);
 								}
 								if (((int*)((crnd_prefix_coding_decoder_tables*)@this)->m_lookup)[(uint)num18] != -1)
 								{
-									crnd_assert.Invoke(String_5k7f4m.__pointer, String_vvx8bt.__pointer, 1845);
+									crnd_assert.Invoke(String_5k7f4m.Pointer, String_vvx8bt.Pointer, 1845);
 								}
 								((int*)((crnd_prefix_coding_decoder_tables*)@this)->m_lookup)[(uint)num18] = num17 | (l << 16);
 							}

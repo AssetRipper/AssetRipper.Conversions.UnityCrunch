@@ -1672,7 +1672,7 @@ public static partial class UnityCrunch
 	[return: NativeType("class crnd::color_quad<unsigned char, int>")]
 	public unsafe static crnd_color_quad unpack_color_gac4s5([NativeType("unsigned short")] short packed_color, [NativeType("bool")] bool scaled, [NativeType("unsigned int")] int alpha)
 	{
-		crnd_color_quad result = default(crnd_color_quad);
+		crnd_color_quad result = default;
 		AssetRipper.Conversions.UnityCrunch.GlobalFunctions.unpack_color_gac4s5.Invoke(&result, packed_color, scaled, alpha);
 		return result;
 	}
@@ -1732,7 +1732,7 @@ public static partial class UnityCrunch
 	[return: NativeType("class crnd::color_quad<unsigned char, int>")]
 	public unsafe static crnd_color_quad unpack_endpoint_38y887([NativeType("unsigned int")] int endpoints, [NativeType("unsigned int")] int index, [NativeType("bool")] bool scaled, [NativeType("unsigned int")] int alpha)
 	{
-		crnd_color_quad result = default(crnd_color_quad);
+		crnd_color_quad result = default;
 		AssetRipper.Conversions.UnityCrunch.GlobalFunctions.unpack_endpoint_38y887.Invoke(&result, endpoints, index, scaled, alpha);
 		return result;
 	}

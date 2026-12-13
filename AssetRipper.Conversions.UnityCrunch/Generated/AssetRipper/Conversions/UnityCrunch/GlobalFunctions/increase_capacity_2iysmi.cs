@@ -11,7 +11,7 @@ internal static partial class increase_capacity_2iysmi
 	[return: NativeType("bool")]
 	public unsafe static bool Invoke(void* @this, [NativeType("unsigned int")] int min_new_capacity, [NativeType("bool")] bool grow_hint)
 	{
-		bool flag = increase_capacity_6cy7im.Invoke(@this, min_new_capacity, ((grow_hint ? 1u : 0u) & 1u) == 1, 1, null);
+		bool flag = increase_capacity_6cy7im.Invoke(@this, min_new_capacity, grow_hint, 1, null);
 		if (ExceptionInfo.Current != null)
 		{
 			return false;

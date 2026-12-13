@@ -17,7 +17,7 @@ internal static partial class init_ijnwsj
 		{
 			if ((uint)total_syms < 1u || (uint)total_syms > 8192u || (uint)num < 1u)
 			{
-				crnd_assert.Invoke(String_tty2pe.__pointer, String_vvx8bt.__pointer, 2433);
+				crnd_assert.Invoke(String_tty2pe.Pointer, String_vvx8bt.Pointer, 2433);
 			}
 			num = minimum.Invoke(num, 16);
 			bool flag = resize_zpvfc7.Invoke(&((crnd_static_huffman_data_model*)@this)->m_code_sizes, total_syms);

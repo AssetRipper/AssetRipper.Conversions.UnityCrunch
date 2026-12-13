@@ -1,4 +1,3 @@
-using System;
 using AssetRipper.Conversions.UnityCrunch.GlobalVariables;
 using AssetRipper.Conversions.UnityCrunch.Helpers;
 using AssetRipper.Conversions.UnityCrunch.InlineArrays;
@@ -13,8 +12,8 @@ internal static partial class crnd_assert
 	[return: NativeType("void")]
 	public unsafe static void Invoke([NativeType("char const *")] void* pExp, [NativeType("char const *")] void* pFile, [NativeType("unsigned int")] int line)
 	{
-		InlineArray512_SByte inlineArray512_SByte = default(InlineArray512_SByte);
-		sprintf.Invoke(&inlineArray512_SByte, String_bkvqbi.__pointer, default(ReadOnlySpan<nint>));
+		InlineArray512_SByte inlineArray512_SByte = default;
+		sprintf.Invoke(&inlineArray512_SByte, String_bkvqbi.Pointer, default);
 		crnd_output_debug_string.Invoke(&inlineArray512_SByte);
 		puts.Invoke(&inlineArray512_SByte);
 		if (crnd_is_debugger_present.Invoke())

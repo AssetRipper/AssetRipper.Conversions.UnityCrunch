@@ -15,7 +15,7 @@ internal static partial class unpack_endpoint_jppx25
 		{
 			if ((uint)index >= 2u)
 			{
-				crnd_assert.Invoke(String_6s4rgc.__pointer, String_vvx8bt.__pointer, 2919);
+				crnd_assert.Invoke(String_6s4rgc.Pointer, String_vvx8bt.Pointer, 2919);
 			}
 			return (packed >>> 8 * index) & 0xFF;
 		}

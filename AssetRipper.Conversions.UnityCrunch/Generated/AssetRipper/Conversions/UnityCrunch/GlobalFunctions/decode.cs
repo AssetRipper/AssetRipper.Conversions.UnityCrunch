@@ -34,13 +34,10 @@ internal static partial class decode
 						num2 = (byte)(*(sbyte*)ptr3);
 					}
 					((crnd_symbol_codec*)@this)->m_pDecode_buf_next = ptr;
-					int num3;
-					checked
-					{
-						unchecked((crnd_symbol_codec*)@this)->m_bit_count += 16;
-						num3 = ((num << 8) | num2) << 32 - unchecked((crnd_symbol_codec*)@this)->m_bit_count;
-					}
-					((crnd_symbol_codec*)@this)->m_bit_buf |= num3;
+					((crnd_symbol_codec*)@this)->m_bit_count += 16;
+					int num3 = (num << 8) | num2;
+					int bit_count = ((crnd_symbol_codec*)@this)->m_bit_count;
+					((crnd_symbol_codec*)@this)->m_bit_buf |= num3 << 32 - bit_count;
 				}
 				else
 				{
@@ -57,48 +54,44 @@ internal static partial class decode
 						num4 = 0;
 					}
 					int num5 = num4;
-					int num6;
-					checked
-					{
-						unchecked((crnd_symbol_codec*)@this)->m_bit_count += 8;
-						num6 = num5 << 32 - unchecked((crnd_symbol_codec*)@this)->m_bit_count;
-					}
-					((crnd_symbol_codec*)@this)->m_bit_buf |= num6;
+					((crnd_symbol_codec*)@this)->m_bit_count += 8;
+					int bit_count2 = ((crnd_symbol_codec*)@this)->m_bit_count;
+					((crnd_symbol_codec*)@this)->m_bit_buf |= num5 << 32 - bit_count2;
 				}
 			}
-			int num7 = (((crnd_symbol_codec*)@this)->m_bit_buf >>> 16) + 1;
-			int num9;
+			int num6 = (((crnd_symbol_codec*)@this)->m_bit_buf >>> 16) + 1;
+			int num8;
 			int i;
-			if ((uint)num7 <= (uint)((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_table_max_code)
+			if ((uint)num6 <= (uint)((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_table_max_code)
 			{
-				int num8 = ((int*)((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_lookup)[(uint)(((crnd_symbol_codec*)@this)->m_bit_buf >>> 32 - ((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_table_bits)];
-				if (num8 == -1)
+				int num7 = ((int*)((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_lookup)[(uint)(((crnd_symbol_codec*)@this)->m_bit_buf >>> 32 - ((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_table_bits)];
+				if (num7 == -1)
 				{
-					crnd_assert.Invoke(String_hdsqwd.__pointer, String_vvx8bt.__pointer, 2691);
+					crnd_assert.Invoke(String_hdsqwd.Pointer, String_vvx8bt.Pointer, 2691);
 				}
-				num9 = num8 & 0xFFFF;
-				i = num8 >>> 16;
-				if ((byte)(*(sbyte*)vector_unsigned_char_Operator_btiznu.Invoke(&((crnd_static_huffman_data_model*)model)->m_code_sizes, num9)) != i)
+				num8 = num7 & 0xFFFF;
+				i = num7 >>> 16;
+				if ((byte)(*(sbyte*)vector_unsigned_char_Operator_btiznu.Invoke(&((crnd_static_huffman_data_model*)model)->m_code_sizes, num8)) != i)
 				{
-					crnd_assert.Invoke(String_8pbqr2.__pointer, String_vvx8bt.__pointer, 2695);
+					crnd_assert.Invoke(String_8pbqr2.Pointer, String_vvx8bt.Pointer, 2695);
 				}
 			}
 			else
 			{
-				for (i = ((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_decode_start_code_size; (uint)num7 > (uint)((int*)(&((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_max_codes))[(uint)(i - 1)]; i++)
+				for (i = ((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_decode_start_code_size; (uint)num6 > (uint)((int*)(&((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_max_codes))[(uint)(i - 1)]; i++)
 				{
 				}
-				int num10 = ((int*)(&((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_val_ptrs))[(uint)(i - 1)] + (((crnd_symbol_codec*)@this)->m_bit_buf >>> 32 - i);
-				if ((uint)num10 >= (uint)((crnd_static_huffman_data_model*)model)->m_total_syms)
+				int num9 = ((int*)(&((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_val_ptrs))[(uint)(i - 1)] + (((crnd_symbol_codec*)@this)->m_bit_buf >>> 32 - i);
+				if ((uint)num9 >= (uint)((crnd_static_huffman_data_model*)model)->m_total_syms)
 				{
-					crnd_assert.Invoke(String_m5q5qr.__pointer, String_vvx8bt.__pointer, 2709);
+					crnd_assert.Invoke(String_m5q5qr.Pointer, String_vvx8bt.Pointer, 2709);
 					return 0;
 				}
-				num9 = (ushort)((short*)((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_sorted_symbol_order)[num10];
+				num8 = (ushort)((short*)((crnd_prefix_coding_decoder_tables*)pDecode_tables)->m_sorted_symbol_order)[num9];
 			}
 			((crnd_symbol_codec*)@this)->m_bit_buf <<= i;
 			((crnd_symbol_codec*)@this)->m_bit_count -= i;
-			return num9;
+			return num8;
 		}
 	}
 }

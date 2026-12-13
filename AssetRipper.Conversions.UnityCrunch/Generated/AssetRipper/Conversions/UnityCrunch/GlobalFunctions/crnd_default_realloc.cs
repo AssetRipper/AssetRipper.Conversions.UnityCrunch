@@ -41,7 +41,7 @@ internal static partial class crnd_default_realloc
 				{
 					ptr2 = ptr;
 				}
-				else if ((b & 1) == 1)
+				else if (b != 0)
 				{
 					ptr = realloc.Invoke(p, size);
 					if (ptr != null)

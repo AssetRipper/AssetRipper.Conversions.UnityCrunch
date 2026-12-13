@@ -11,20 +11,20 @@ internal static partial class unpack_color_gac4s5
 	[return: NativeType("class crnd::color_quad<unsigned char, int>")]
 	public unsafe static void Invoke([MangledName("agg.result")] crnd_color_quad* agg_result, [NativeType("unsigned short")] short packed_color, [NativeType("bool")] bool scaled, [NativeType("unsigned int")] int alpha)
 	{
-		bool num = scaled;
-		short num2 = packed_color;
+		bool b = scaled;
+		short num = packed_color;
 		unchecked
 		{
-			int num3 = (ushort)num2 & 0x1F;
-			int num4 = ((ushort)num2 >> 5) & 0x3F;
-			int num5 = ((ushort)num2 >> 11) & 0x1F;
-			if (((num ? 1u : 0u) & 1u) == 1)
+			int num2 = (ushort)num & 0x1F;
+			int num3 = ((ushort)num >> 5) & 0x3F;
+			int num4 = ((ushort)num >> 11) & 0x1F;
+			if (b)
 			{
-				num3 = (num3 << 3) | (num3 >>> 2);
-				num4 = (num4 << 2) | (num4 >>> 4);
-				num5 = (num5 << 3) | (num5 >>> 2);
+				num2 = (num2 << 3) | (num2 >>> 2);
+				num3 = (num3 << 2) | (num3 >>> 4);
+				num4 = (num4 << 3) | (num4 >>> 2);
 			}
-			color_quad_unsigned_char_int_Constructor.Invoke(agg_result, num5, num4, num3, alpha);
+			color_quad_unsigned_char_int_Constructor.Invoke(agg_result, num4, num3, num2, alpha);
 		}
 	}
 }

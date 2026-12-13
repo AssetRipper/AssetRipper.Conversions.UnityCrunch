@@ -13,7 +13,7 @@ internal static partial class pack_endpoints_ykg2i9
 	{
 		if (unchecked((uint)lo > 65535u || (uint)hi > 65535u))
 		{
-			crnd_assert.Invoke(String_fp3rum.__pointer, String_vvx8bt.__pointer, 2826);
+			crnd_assert.Invoke(String_fp3rum.Pointer, String_vvx8bt.Pointer, 2826);
 		}
 		return lo | (hi << 16);
 	}

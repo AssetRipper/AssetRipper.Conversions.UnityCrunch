@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using AssetRipper.Conversions.UnityCrunch.Helpers;
 using AssetRipper.Conversions.UnityCrunch.InlineArrays;
 
@@ -8,23 +9,26 @@ namespace AssetRipper.Conversions.UnityCrunch.GlobalVariables;
 [CleanName("String")]
 internal static partial class String_jfa7cs
 {
-	public unsafe static InlineArray48_SByte* __pointer;
+	[FixedAddressValueType]
+	private static InlineArray48_SByte __value;
 
-	public unsafe static InlineArray48_SByte Value
+	public unsafe static InlineArray48_SByte* Pointer => unchecked((InlineArray48_SByte*)Unsafe.AsPointer(ref __value));
+
+	public static InlineArray48_SByte Value
 	{
 		get
 		{
-			return *__pointer;
+			return __value;
 		}
 		set
 		{
-			*__pointer = value;
+			__value = value;
 		}
 	}
 
 	unsafe static String_jfa7cs()
 	{
-		__pointer = unchecked((InlineArray48_SByte*)PointerIndices.Register(NativeMemoryHelper.Allocate(sizeof(InlineArray48_SByte))));
 		Value = InlineArrayHelper.Create<InlineArray48_SByte, byte>("min_new_capacity < (0x7FFF0000U / element_size)\0"u8);
+		PointerIndices.Register(Pointer);
 	}
 }

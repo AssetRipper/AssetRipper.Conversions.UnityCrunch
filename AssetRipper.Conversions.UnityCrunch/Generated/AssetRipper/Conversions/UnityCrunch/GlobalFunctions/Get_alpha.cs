@@ -16,7 +16,7 @@ internal static partial class Get_alpha
 		{
 			if ((uint)x >= 4u || (uint)y >= 4u)
 			{
-				crnd_assert.Invoke(String_jsxkht.__pointer, String_vvx8bt.__pointer, 2850);
+				crnd_assert.Invoke(String_jsxkht.Pointer, String_vvx8bt.Pointer, 2850);
 			}
 			int num = (byte)((sbyte*)(&((crnd_dxt3_block*)@this)->m_alpha))[(uint)((y << 1) + (x >>> 1))];
 			if ((x & 1) != 0)
@@ -24,7 +24,7 @@ internal static partial class Get_alpha
 				num >>>= 4;
 			}
 			num &= 0xF;
-			if ((b & 1) == 1)
+			if (b != 0)
 			{
 				num = (num << 4) | num;
 			}

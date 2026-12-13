@@ -11,10 +11,10 @@ internal static partial class unpack_color_dn9xcr
 	[return: NativeType("void")]
 	public unsafe static void Invoke([NativeType("unsigned int &")] void* r, [NativeType("unsigned int &")] void* g, [NativeType("unsigned int &")] void* b, [NativeType("unsigned short")] short packed_color, [NativeType("bool")] bool scaled)
 	{
-		crnd_color_quad crnd_color_quad2 = default(crnd_color_quad);
-		bool num = scaled;
+		crnd_color_quad crnd_color_quad2 = default;
+		bool b2 = scaled;
 		short packed_color2 = packed_color;
-		unpack_color_gac4s5.Invoke(&crnd_color_quad2, packed_color2, ((num ? 1u : 0u) & 1u) == 1, 0);
+		unpack_color_gac4s5.Invoke(&crnd_color_quad2, packed_color2, b2, 0);
 		unchecked
 		{
 			*(int*)r = (byte)((anon_m9uqrv*)(&crnd_color_quad2.field))->field_0;

@@ -18,7 +18,7 @@ internal static partial class crnd_free
 		{
 			if (((int)p & 7) != 0)
 			{
-				crnd_mem_error.Invoke(String_6fnra8.__pointer);
+				crnd_mem_error.Invoke(String_6fnra8.Pointer);
 				return;
 			}
 			((delegate*<void*, long, void*, bool, void*, void*>)g_pRealloc.Value)(p, 0L, null, true, g_pUser_data.Value);

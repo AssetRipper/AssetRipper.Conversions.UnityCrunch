@@ -16,7 +16,7 @@ internal static partial class prepare_decoder_tables
 			int num = size_e35phn.Invoke(&((crnd_static_huffman_data_model*)@this)->m_code_sizes);
 			if ((uint)num < 1u || (uint)num > 8192u)
 			{
-				crnd_assert.Invoke(String_katrg3.__pointer, String_vvx8bt.__pointer, 2468);
+				crnd_assert.Invoke(String_katrg3.Pointer, String_vvx8bt.Pointer, 2468);
 			}
 			((crnd_static_huffman_data_model*)@this)->m_total_syms = num;
 			if (((crnd_static_huffman_data_model*)@this)->m_pDecode_tables == null)

@@ -1,4 +1,4 @@
 [submodule "Original"]
 	path = Original
-	url = https://github.com/Unity-Technologies/crunch.git
+	url = https://github.com/AssetRipper/crunch.git
 	branch = unity

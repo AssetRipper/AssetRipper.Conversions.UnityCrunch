@@ -15,7 +15,7 @@ internal static partial class Get_bits
 		{
 			if ((uint)num_bits > 32u)
 			{
-				crnd_assert.Invoke(String_ya7rpa.__pointer, String_vvx8bt.__pointer, 2642);
+				crnd_assert.Invoke(String_ya7rpa.Pointer, String_vvx8bt.Pointer, 2642);
 			}
 			while (((crnd_symbol_codec*)@this)->m_bit_count < num_bits)
 			{
@@ -27,17 +27,14 @@ internal static partial class Get_bits
 					*pDecode_buf_next = (byte*)ptr + 1;
 					num = (byte)(*(sbyte*)ptr);
 				}
-				int num2;
-				checked
+				((crnd_symbol_codec*)@this)->m_bit_count += 8;
+				if (((crnd_symbol_codec*)@this)->m_bit_count > 32)
 				{
-					unchecked((crnd_symbol_codec*)@this)->m_bit_count += 8;
-					if (unchecked((crnd_symbol_codec*)@this)->m_bit_count > 32)
-					{
-						crnd_assert.Invoke(String_igi64g.__pointer, String_vvx8bt.__pointer, 2650);
-					}
-					num2 = num << 32 - unchecked((crnd_symbol_codec*)@this)->m_bit_count;
+					crnd_assert.Invoke(String_igi64g.Pointer, String_vvx8bt.Pointer, 2650);
 				}
-				((crnd_symbol_codec*)@this)->m_bit_buf |= num2;
+				int num2 = num;
+				int bit_count = ((crnd_symbol_codec*)@this)->m_bit_count;
+				((crnd_symbol_codec*)@this)->m_bit_buf |= num2 << 32 - bit_count;
 			}
 			int result = ((crnd_symbol_codec*)@this)->m_bit_buf >>> 32 - num_bits;
 			((crnd_symbol_codec*)@this)->m_bit_buf <<= num_bits;

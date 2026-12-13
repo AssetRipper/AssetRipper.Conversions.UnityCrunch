@@ -1,7 +1,5 @@
 using System;
-using System.Numerics;
 using System.Runtime.CompilerServices;
-using System.Threading;
 
 namespace AssetRipper.Conversions.UnityCrunch.Helpers;
 
@@ -42,7 +40,7 @@ internal static partial class InstructionHelper
 		ReadOnlySpan<bool> readOnlySpan = condition.AsReadOnlySpan<TCondition, bool>();
 		ReadOnlySpan<TValueElement> readOnlySpan2 = trueValue.AsReadOnlySpan<TValue, TValueElement>();
 		ReadOnlySpan<TValueElement> readOnlySpan3 = falseValue.AsReadOnlySpan<TValue, TValueElement>();
-		TValue buffer = default(TValue);
+		TValue buffer = default;
 		Span<TValueElement> span = buffer.AsSpan<TValue, TValueElement>();
 		for (int i = 0; i < TCondition.Length; i++)
 		{
@@ -68,7 +66,7 @@ internal static partial class InstructionHelper
 		ReadOnlySpan<TElement> readOnlySpan = vector1.AsReadOnlySpan<TVector, TElement>();
 		ReadOnlySpan<TElement> readOnlySpan2 = vector2.AsReadOnlySpan<TVector, TElement>();
 		ReadOnlySpan<int> readOnlySpan3 = indices.AsReadOnlySpan<TIndex, int>();
-		TResult buffer = default(TResult);
+		TResult buffer = default;
 		Span<TElement> span = buffer.AsSpan<TResult, TElement>();
 		for (int i = 0; i < TIndex.Length; i++)
 		{
@@ -78,75 +76,5 @@ internal static partial class InstructionHelper
 			span[i] = ((num < TVector.Length) ? readOnlySpan[num] : readOnlySpan2[num - TVector.Length]);
 		}
 		return buffer;
-	}
-
-	public unsafe static (int, bool) Cmpxchg_i16(int* pointer, int cmp, int @new)
-	{
-		int num = Interlocked.CompareExchange(ref *pointer, @new, cmp);
-		return (num, num == cmp);
-	}
-
-	public unsafe static (int, bool) Cmpxchg_i32(int* pointer, int cmp, int @new)
-	{
-		int num = Interlocked.CompareExchange(ref *pointer, @new, cmp);
-		return (num, num == cmp);
-	}
-
-	public unsafe static void Cmpxchg(void** pointer, void* cmp, void* @new, out void* original, out bool success)
-	{
-		unchecked
-		{
-			original = (void*)checked((nuint)Interlocked.CompareExchange(comparand: (nint)cmp, location1: ref *unchecked((nint*)pointer), value: (nint)@new));
-			success = original == cmp;
-		}
-	}
-
-	public unsafe static (T, bool) Cmpxchg<T>(T* pointer, T cmp, T @new) where T : unmanaged, IEquatable<T>, IEqualityOperators<T, T, bool>
-	{
-		unchecked
-		{
-			T val;
-			if (typeof(T) == typeof(bool))
-			{
-				val = (T)(object)Interlocked.CompareExchange(ref *(bool*)pointer, (bool)(object)@new, (bool)(object)cmp);
-			}
-			else if (typeof(T) == typeof(byte))
-			{
-				val = (T)(object)Interlocked.CompareExchange(ref *(byte*)pointer, (byte)(object)@new, (byte)(object)cmp);
-			}
-			else if (typeof(T) == typeof(sbyte))
-			{
-				val = (T)(object)Interlocked.CompareExchange(ref *(sbyte*)pointer, (sbyte)(object)@new, (sbyte)(object)cmp);
-			}
-			else if (typeof(T) == typeof(short))
-			{
-				val = (T)(object)Interlocked.CompareExchange(ref *(short*)pointer, (short)(object)@new, (short)(object)cmp);
-			}
-			else if (typeof(T) == typeof(ushort))
-			{
-				val = (T)(object)Interlocked.CompareExchange(ref *(ushort*)pointer, (ushort)(object)@new, (ushort)(object)cmp);
-			}
-			else if (typeof(T) == typeof(int))
-			{
-				val = (T)(object)Interlocked.CompareExchange(ref *(int*)pointer, (int)(object)@new, (int)(object)cmp);
-			}
-			else if (typeof(T) == typeof(uint))
-			{
-				val = (T)(object)Interlocked.CompareExchange(ref *(uint*)pointer, (uint)(object)@new, (uint)(object)cmp);
-			}
-			else if (typeof(T) == typeof(long))
-			{
-				val = (T)(object)Interlocked.CompareExchange(ref *(long*)pointer, (long)(object)@new, (long)(object)cmp);
-			}
-			else
-			{
-				if (!(typeof(T) == typeof(ulong)))
-				{
-					throw new NotSupportedException($"Type '{typeof(T)}' is not supported for atomic compare-and-exchange.");
-				}
-				val = (T)(object)Interlocked.CompareExchange(ref *(ulong*)pointer, (ulong)(object)@new, (ulong)(object)cmp);
-			}
-			return (val, val == cmp);
-		}
 	}
 }

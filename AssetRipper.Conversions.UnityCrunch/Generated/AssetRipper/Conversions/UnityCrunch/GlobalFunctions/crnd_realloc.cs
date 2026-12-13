@@ -24,12 +24,12 @@ internal static partial class crnd_realloc
 			void* ptr;
 			if (((int)p & 7) != 0)
 			{
-				crnd_mem_error.Invoke(String_f3peyu.__pointer);
+				crnd_mem_error.Invoke(String_f3peyu.Pointer);
 				ptr = null;
 			}
 			else if ((ulong)size > 2147418112uL)
 			{
-				crnd_mem_error.Invoke(String_mqjrcv.__pointer);
+				crnd_mem_error.Invoke(String_mqjrcv.Pointer);
 				ptr = null;
 			}
 			else
@@ -37,7 +37,7 @@ internal static partial class crnd_realloc
 				localsPointer->field_0 = size;
 				void* value = g_pRealloc.Value;
 				void* value2 = g_pUser_data.Value;
-				void* ptr2 = ((delegate*<void*, long, long*, bool, void*, void*>)value)(p, size, &localsPointer->field_0, (b & 1) == 1, value2);
+				void* ptr2 = ((delegate*<void*, long, long*, bool, void*, void*>)value)(p, size, &localsPointer->field_0, b != 0, value2);
 				if (ExceptionInfo.Current != null)
 				{
 					return null;
@@ -49,7 +49,7 @@ internal static partial class crnd_realloc
 				}
 				if (((int)ptr3 & 7) != 0)
 				{
-					crnd_assert.Invoke(String_7eewk9.__pointer, String_vvx8bt.__pointer, 2039);
+					crnd_assert.Invoke(String_7eewk9.Pointer, String_vvx8bt.Pointer, 2039);
 				}
 				ptr = ptr3;
 			}

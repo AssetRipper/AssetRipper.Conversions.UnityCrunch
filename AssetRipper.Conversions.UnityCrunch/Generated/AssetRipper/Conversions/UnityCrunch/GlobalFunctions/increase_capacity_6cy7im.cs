@@ -28,11 +28,11 @@ internal static partial class increase_capacity_6cy7im
 		{
 			if ((uint)((crnd_elemental_vector*)@this)->m_size > (uint)((crnd_elemental_vector*)@this)->m_capacity)
 			{
-				crnd_assert.Invoke(String_hnvvcq.__pointer, String_vvx8bt.__pointer, 1659);
+				crnd_assert.Invoke(String_hnvvcq.Pointer, String_vvx8bt.Pointer, 1659);
 			}
 			if ((uint)min_new_capacity >= 2147418112u / (uint)element_size)
 			{
-				crnd_assert.Invoke(String_jfa7cs.__pointer, String_vvx8bt.__pointer, 1660);
+				crnd_assert.Invoke(String_jfa7cs.Pointer, String_vvx8bt.Pointer, 1660);
 			}
 			if ((uint)((crnd_elemental_vector*)@this)->m_capacity >= (uint)min_new_capacity)
 			{
@@ -41,13 +41,13 @@ internal static partial class increase_capacity_6cy7im
 			else
 			{
 				num = min_new_capacity;
-				if ((b & 1) == 1 && !is_power_of_2.Invoke(num))
+				if (b != 0 && !is_power_of_2.Invoke(num))
 				{
 					num = next_pow2.Invoke(num);
 				}
 				if (num == 0 || (uint)num <= (uint)((crnd_elemental_vector*)@this)->m_capacity)
 				{
-					crnd_assert.Invoke(String_232tuz.__pointer, String_vvx8bt.__pointer, 1669);
+					crnd_assert.Invoke(String_232tuz.Pointer, String_vvx8bt.Pointer, 1669);
 				}
 				num2 = element_size * num;
 				if (pMover == null)
@@ -61,7 +61,7 @@ internal static partial class increase_capacity_6cy7im
 					if (ptr2 != null)
 					{
 						((crnd_elemental_vector*)@this)->m_p = ptr2;
-						goto IL_0203;
+						goto IL_0204;
 					}
 					flag = false;
 				}
@@ -91,14 +91,14 @@ internal static partial class increase_capacity_6cy7im
 							}
 						}
 						((crnd_elemental_vector*)@this)->m_p = ptr4;
-						goto IL_0203;
+						goto IL_0204;
 					}
 					flag = false;
 				}
 			}
-			goto IL_023e;
+			goto IL_023f;
 		}
-		IL_0203:
+		IL_0204:
 		unchecked
 		{
 			if ((ulong)localsPointer->field_0 > (ulong)(uint)num2)
@@ -110,9 +110,9 @@ internal static partial class increase_capacity_6cy7im
 				((crnd_elemental_vector*)@this)->m_capacity = num;
 			}
 			flag = true;
-			goto IL_023e;
+			goto IL_023f;
 		}
-		IL_023e:
+		IL_023f:
 		bool result = flag;
 		StackFrameList.Current.Clear(startFrame);
 		return result;

@@ -19,7 +19,7 @@ internal static partial class decode_receive_static_data_model
 	{
 		StackFrame startFrame = StackFrameList.Current.New<LocalVariables>();
 		LocalVariables* localsPointer = startFrame.GetLocalsPointer<LocalVariables>();
-		localsPointer->field_0 = default(crnd_static_huffman_data_model);
+		localsPointer->field_0 = default;
 		int num = decode_bits.Invoke(@this, total_bits.Invoke(8192));
 		bool flag;
 		unchecked
@@ -67,7 +67,7 @@ internal static partial class decode_receive_static_data_model
 									if (ExceptionInfo.Current == null)
 									{
 										sbyte b = (sbyte)num4;
-										void* ptr = vector_unsigned_char_Operator_ggxbum.Invoke(&localsPointer->field_0.m_code_sizes, (byte)((sbyte*)g_most_probable_codelength_codes.__pointer)[(uint)num3]);
+										void* ptr = vector_unsigned_char_Operator_ggxbum.Invoke(&localsPointer->field_0.m_code_sizes, (byte)((sbyte*)g_most_probable_codelength_codes.Pointer)[(uint)num3]);
 										if (ExceptionInfo.Current == null)
 										{
 											*(sbyte*)ptr = b;
@@ -226,7 +226,7 @@ internal static partial class decode_receive_static_data_model
 		flag = false;
 		goto IL_0410;
 		IL_03bc:
-		crnd_assert.Invoke(String_m5q5qr.__pointer, String_vvx8bt.__pointer, 2598);
+		crnd_assert.Invoke(String_m5q5qr.Pointer, String_vvx8bt.Pointer, 2598);
 		if (ExceptionInfo.Current == null)
 		{
 			flag = false;

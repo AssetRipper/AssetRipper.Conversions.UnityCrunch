@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using AssetRipper.Conversions.UnityCrunch.Helpers;
 using AssetRipper.Conversions.UnityCrunch.InlineArrays;
 
@@ -8,23 +9,26 @@ namespace AssetRipper.Conversions.UnityCrunch.GlobalVariables;
 [CleanName("String")]
 internal static partial class String_fp3rum
 {
-	public unsafe static InlineArray35_SByte* __pointer;
+	[FixedAddressValueType]
+	private static InlineArray35_SByte __value;
 
-	public unsafe static InlineArray35_SByte Value
+	public unsafe static InlineArray35_SByte* Pointer => unchecked((InlineArray35_SByte*)Unsafe.AsPointer(ref __value));
+
+	public static InlineArray35_SByte Value
 	{
 		get
 		{
-			return *__pointer;
+			return __value;
 		}
 		set
 		{
-			*__pointer = value;
+			__value = value;
 		}
 	}
 
 	unsafe static String_fp3rum()
 	{
-		__pointer = unchecked((InlineArray35_SByte*)PointerIndices.Register(NativeMemoryHelper.Allocate(sizeof(InlineArray35_SByte))));
 		Value = InlineArrayHelper.Create<InlineArray35_SByte, byte>("(lo <= 0xFFFFU) && (hi <= 0xFFFFU)\0"u8);
+		PointerIndices.Register(Pointer);
 	}
 }

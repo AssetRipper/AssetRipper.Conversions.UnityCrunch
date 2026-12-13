@@ -22,33 +22,33 @@ internal static partial class crn_unpacker_Constructor
 			InlineArray2_crnd_static_huffman_data_model* endpoint_delta_dm = &((crnd_crn_unpacker*)@this)->m_endpoint_delta_dm;
 			crnd_static_huffman_data_model* ptr = (crnd_static_huffman_data_model*)endpoint_delta_dm;
 			crnd_static_huffman_data_model* ptr2 = ptr + 2L;
-			crnd_static_huffman_data_model* intPtr = ptr;
+			crnd_static_huffman_data_model* ptr3 = ptr;
 			while (true)
 			{
-				void* ptr3 = intPtr;
-				static_huffman_data_model_Constructor_c98ih8.Invoke(ptr3);
+				void* ptr4 = ptr3;
+				static_huffman_data_model_Constructor_c98ih8.Invoke(ptr4);
 				if (ExceptionInfo.Current == null)
 				{
-					crnd_static_huffman_data_model* ptr4 = (crnd_static_huffman_data_model*)ptr3 + 1;
-					if (ptr4 != ptr2)
+					crnd_static_huffman_data_model* ptr5 = (crnd_static_huffman_data_model*)ptr4 + 1;
+					if (ptr5 != ptr2)
 					{
-						intPtr = ptr4;
+						ptr3 = ptr5;
 						continue;
 					}
 					InlineArray2_crnd_static_huffman_data_model* selector_delta_dm = &((crnd_crn_unpacker*)@this)->m_selector_delta_dm;
-					crnd_static_huffman_data_model* ptr5 = (crnd_static_huffman_data_model*)selector_delta_dm;
-					crnd_static_huffman_data_model* ptr6 = ptr5 + 2L;
-					crnd_static_huffman_data_model* intPtr2 = ptr5;
+					crnd_static_huffman_data_model* ptr6 = (crnd_static_huffman_data_model*)selector_delta_dm;
+					crnd_static_huffman_data_model* ptr7 = ptr6 + 2L;
+					crnd_static_huffman_data_model* ptr8 = ptr6;
 					while (true)
 					{
-						void* ptr7 = intPtr2;
-						static_huffman_data_model_Constructor_c98ih8.Invoke(ptr7);
+						void* ptr9 = ptr8;
+						static_huffman_data_model_Constructor_c98ih8.Invoke(ptr9);
 						if (ExceptionInfo.Current == null)
 						{
-							crnd_static_huffman_data_model* ptr8 = (crnd_static_huffman_data_model*)ptr7 + 1;
-							if (ptr8 != ptr6)
+							crnd_static_huffman_data_model* ptr10 = (crnd_static_huffman_data_model*)ptr9 + 1;
+							if (ptr10 != ptr7)
 							{
-								intPtr2 = ptr8;
+								ptr8 = ptr10;
 								continue;
 							}
 							crnd_vector_rgfndh* color_endpoints = &((crnd_crn_unpacker*)@this)->m_color_endpoints;
@@ -110,43 +110,43 @@ internal static partial class crn_unpacker_Constructor
 							}
 							ExceptionInfo current5 = ExceptionInfo.Current;
 							ExceptionInfo.Current = null;
-							crnd_static_huffman_data_model* ptr9 = (crnd_static_huffman_data_model*)selector_delta_dm;
-							nint num = (nint)(ptr9 + 2L);
+							crnd_static_huffman_data_model* ptr11 = (crnd_static_huffman_data_model*)selector_delta_dm;
+							nint num = (nint)(ptr11 + 2L);
 							while (true)
 							{
-								crnd_static_huffman_data_model* ptr10 = (crnd_static_huffman_data_model*)(num + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
-								static_huffman_data_model_Destructor.Invoke(ptr10);
+								crnd_static_huffman_data_model* ptr12 = (crnd_static_huffman_data_model*)(num + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
+								static_huffman_data_model_Destructor.Invoke(ptr12);
 								if (ExceptionInfo.Current != null)
 								{
 									return null;
 								}
-								if (ptr10 == ptr9)
+								if (ptr12 == ptr11)
 								{
 									break;
 								}
-								num = (nint)ptr10;
+								num = (nint)ptr12;
 							}
 							ExceptionInfo.Current = current5;
 							break;
 						}
 						ExceptionInfo current6 = ExceptionInfo.Current;
 						ExceptionInfo.Current = null;
-						if (ptr5 != ptr7)
+						if (ptr6 != ptr9)
 						{
-							nint num2 = (nint)ptr7;
+							nint num2 = (nint)ptr9;
 							while (true)
 							{
-								crnd_static_huffman_data_model* ptr11 = (crnd_static_huffman_data_model*)(num2 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
-								static_huffman_data_model_Destructor.Invoke(ptr11);
+								crnd_static_huffman_data_model* ptr13 = (crnd_static_huffman_data_model*)(num2 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
+								static_huffman_data_model_Destructor.Invoke(ptr13);
 								if (ExceptionInfo.Current != null)
 								{
 									return null;
 								}
-								if (ptr11 == ptr5)
+								if (ptr13 == ptr6)
 								{
 									break;
 								}
-								num2 = (nint)ptr11;
+								num2 = (nint)ptr13;
 							}
 						}
 						ExceptionInfo.Current = current6;
@@ -154,43 +154,43 @@ internal static partial class crn_unpacker_Constructor
 					}
 					ExceptionInfo current7 = ExceptionInfo.Current;
 					ExceptionInfo.Current = null;
-					crnd_static_huffman_data_model* ptr12 = (crnd_static_huffman_data_model*)endpoint_delta_dm;
-					nint num3 = (nint)(ptr12 + 2L);
+					crnd_static_huffman_data_model* ptr14 = (crnd_static_huffman_data_model*)endpoint_delta_dm;
+					nint num3 = (nint)(ptr14 + 2L);
 					while (true)
 					{
-						crnd_static_huffman_data_model* ptr13 = (crnd_static_huffman_data_model*)(num3 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
-						static_huffman_data_model_Destructor.Invoke(ptr13);
+						crnd_static_huffman_data_model* ptr15 = (crnd_static_huffman_data_model*)(num3 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
+						static_huffman_data_model_Destructor.Invoke(ptr15);
 						if (ExceptionInfo.Current != null)
 						{
 							return null;
 						}
-						if (ptr13 == ptr12)
+						if (ptr15 == ptr14)
 						{
 							break;
 						}
-						num3 = (nint)ptr13;
+						num3 = (nint)ptr15;
 					}
 					ExceptionInfo.Current = current7;
 					break;
 				}
 				ExceptionInfo current8 = ExceptionInfo.Current;
 				ExceptionInfo.Current = null;
-				if (ptr != ptr3)
+				if (ptr != ptr4)
 				{
-					nint num4 = (nint)ptr3;
+					nint num4 = (nint)ptr4;
 					while (true)
 					{
-						crnd_static_huffman_data_model* ptr14 = (crnd_static_huffman_data_model*)(num4 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
-						static_huffman_data_model_Destructor.Invoke(ptr14);
+						crnd_static_huffman_data_model* ptr16 = (crnd_static_huffman_data_model*)(num4 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
+						static_huffman_data_model_Destructor.Invoke(ptr16);
 						if (ExceptionInfo.Current != null)
 						{
 							return null;
 						}
-						if (ptr14 == ptr)
+						if (ptr16 == ptr)
 						{
 							break;
 						}
-						num4 = (nint)ptr14;
+						num4 = (nint)ptr16;
 					}
 				}
 				ExceptionInfo.Current = current8;

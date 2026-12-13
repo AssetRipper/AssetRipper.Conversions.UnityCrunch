@@ -18,7 +18,7 @@ internal static partial class decode_color_endpoints
 	{
 		StackFrame startFrame = StackFrameList.Current.New<LocalVariables>();
 		LocalVariables* localsPointer = startFrame.GetLocalsPointer<LocalVariables>();
-		localsPointer->field_0 = default(InlineArray2_crnd_static_huffman_data_model);
+		localsPointer->field_0 = default;
 		unchecked
 		{
 			int num = crn_packed_uint_2_ToUInt32.Invoke(&((crnd_crn_header*)((crnd_crn_unpacker*)@this)->m_pHeader)->m_color_endpoints.m_num);
@@ -42,39 +42,39 @@ internal static partial class decode_color_endpoints
 			{
 				crnd_static_huffman_data_model* ptr = (crnd_static_huffman_data_model*)(&localsPointer->field_0);
 				crnd_static_huffman_data_model* ptr2 = ptr + 2L;
-				crnd_static_huffman_data_model* intPtr = ptr;
+				crnd_static_huffman_data_model* ptr3 = ptr;
 				while (true)
 				{
-					void* ptr3 = intPtr;
-					static_huffman_data_model_Constructor_c98ih8.Invoke(ptr3);
+					void* ptr4 = ptr3;
+					static_huffman_data_model_Constructor_c98ih8.Invoke(ptr4);
 					if (ExceptionInfo.Current == null)
 					{
-						crnd_static_huffman_data_model* ptr4 = (crnd_static_huffman_data_model*)ptr3 + 1;
-						if (ptr4 == ptr2)
+						crnd_static_huffman_data_model* ptr5 = (crnd_static_huffman_data_model*)ptr4 + 1;
+						if (ptr5 == ptr2)
 						{
 							break;
 						}
-						intPtr = ptr4;
+						ptr3 = ptr5;
 						continue;
 					}
 					ExceptionInfo current = ExceptionInfo.Current;
 					ExceptionInfo.Current = null;
-					if (ptr != ptr3)
+					if (ptr != ptr4)
 					{
-						nint num2 = (nint)ptr3;
+						nint num2 = (nint)ptr4;
 						while (true)
 						{
-							crnd_static_huffman_data_model* ptr5 = (crnd_static_huffman_data_model*)(num2 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
-							static_huffman_data_model_Destructor.Invoke(ptr5);
+							crnd_static_huffman_data_model* ptr6 = (crnd_static_huffman_data_model*)(num2 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
+							static_huffman_data_model_Destructor.Invoke(ptr6);
 							if (ExceptionInfo.Current != null)
 							{
 								return false;
 							}
-							if (ptr5 == ptr)
+							if (ptr6 == ptr)
 							{
 								break;
 							}
-							num2 = (nint)ptr5;
+							num2 = (nint)ptr6;
 						}
 					}
 					ExceptionInfo.Current = current;
@@ -83,7 +83,7 @@ internal static partial class decode_color_endpoints
 				int num3 = 0;
 				while (true)
 				{
-					if ((uint)num3 < (uint)InstructionHelper.Select((b & 1) == 1, 1, 2))
+					if ((uint)num3 < (uint)InstructionHelper.Select(b != 0, 1, 2))
 					{
 						bool flag3 = decode_receive_static_data_model.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, (byte*)(&localsPointer->field_0) + (nint)(uint)num3 * (nint)sizeof(crnd_static_huffman_data_model));
 						if (ExceptionInfo.Current == null)
@@ -105,13 +105,13 @@ internal static partial class decode_color_endpoints
 						int num7 = 0;
 						int num8 = 0;
 						int num9 = 0;
-						void* ptr6 = vector_unsigned_int_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_color_endpoints, 0);
+						void* ptr7 = vector_unsigned_int_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_color_endpoints, 0);
 						if (ExceptionInfo.Current == null)
 						{
-							void* ptr7 = ptr6;
+							void* ptr8 = ptr7;
 							for (int i = 0; (uint)i < (uint)num; i++)
 							{
-								if ((b & 1) == 1)
+								if (b != 0)
 								{
 									num5 = 0;
 									while ((uint)num5 < 32u)
@@ -123,13 +123,13 @@ internal static partial class decode_color_endpoints
 											num5 += 8;
 											continue;
 										}
-										goto IL_0575;
+										goto IL_0578;
 									}
 									num4 &= 0x1F1F1F1F;
-									int num11 = (((b2 & 1) != 1) ? (((num4 & 0x7000000) << 5) | ((num4 & 0x7000000) << 2) | 0x2000000 | ((num4 & 0x1F1F1F) << 3)) : num4);
-									void* ptr8 = ptr7;
-									ptr7 = (byte*)ptr8 + 4;
-									*(int*)ptr8 = num11;
+									int num11 = ((b2 == 0) ? (((num4 & 0x7000000) << 5) | ((num4 & 0x7000000) << 2) | 0x2000000 | ((num4 & 0x1F1F1F) << 3)) : num4);
+									void* ptr9 = ptr8;
+									ptr8 = (byte*)ptr9 + 4;
+									*(int*)ptr9 = num11;
 									continue;
 								}
 								int num12 = num4;
@@ -163,9 +163,9 @@ internal static partial class decode_color_endpoints
 													{
 														num9 = (num22 + num23) & 0x1F;
 														int num24 = num6 | (num5 << 5) | (num4 << 11) | (num9 << 16) | (num8 << 21) | (num7 << 27);
-														void* ptr9 = ptr7;
-														ptr7 = (byte*)ptr9 + 4;
-														*(int*)ptr9 = num24;
+														void* ptr10 = ptr8;
+														ptr8 = (byte*)ptr10 + 4;
+														*(int*)ptr10 = num24;
 														continue;
 													}
 												}
@@ -173,49 +173,49 @@ internal static partial class decode_color_endpoints
 										}
 									}
 								}
-								goto IL_0575;
+								goto IL_0578;
 							}
 							stop_decoding.Invoke(&((crnd_crn_unpacker*)@this)->m_codec);
 							flag2 = true;
 							break;
 						}
 					}
-					goto IL_0575;
-					IL_0575:
+					goto IL_0578;
+					IL_0578:
 					ExceptionInfo current2 = ExceptionInfo.Current;
 					ExceptionInfo.Current = null;
-					crnd_static_huffman_data_model* ptr10 = (crnd_static_huffman_data_model*)(&localsPointer->field_0);
-					nint num25 = (nint)(ptr10 + 2L);
+					crnd_static_huffman_data_model* ptr11 = (crnd_static_huffman_data_model*)(&localsPointer->field_0);
+					nint num25 = (nint)(ptr11 + 2L);
 					while (true)
 					{
-						crnd_static_huffman_data_model* ptr11 = (crnd_static_huffman_data_model*)(num25 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
-						static_huffman_data_model_Destructor.Invoke(ptr11);
+						crnd_static_huffman_data_model* ptr12 = (crnd_static_huffman_data_model*)(num25 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
+						static_huffman_data_model_Destructor.Invoke(ptr12);
 						if (ExceptionInfo.Current != null)
 						{
 							return false;
 						}
-						if (ptr11 == ptr10)
+						if (ptr12 == ptr11)
 						{
 							break;
 						}
-						num25 = (nint)ptr11;
+						num25 = (nint)ptr12;
 					}
 					ExceptionInfo.Current = current2;
 					return false;
 				}
-				crnd_static_huffman_data_model* ptr12 = (crnd_static_huffman_data_model*)(&localsPointer->field_0);
-				nint num26 = (nint)(ptr12 + 2L);
+				crnd_static_huffman_data_model* ptr13 = (crnd_static_huffman_data_model*)(&localsPointer->field_0);
+				nint num26 = (nint)(ptr13 + 2L);
 				while (true)
 				{
-					crnd_static_huffman_data_model* ptr13 = (crnd_static_huffman_data_model*)(num26 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
-					static_huffman_data_model_Destructor.Invoke(ptr13);
+					crnd_static_huffman_data_model* ptr14 = (crnd_static_huffman_data_model*)(num26 + (nint)(-1) * sizeof(crnd_static_huffman_data_model));
+					static_huffman_data_model_Destructor.Invoke(ptr14);
 					if (ExceptionInfo.Current != null)
 					{
 						return false;
 					}
-					if (ptr13 != ptr12)
+					if (ptr14 != ptr13)
 					{
-						num26 = (nint)ptr13;
+						num26 = (nint)ptr14;
 						continue;
 					}
 					break;

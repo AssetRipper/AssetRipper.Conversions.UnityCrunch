@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using AssetRipper.Conversions.UnityCrunch.Helpers;
 using AssetRipper.Conversions.UnityCrunch.InlineArrays;
 
@@ -8,23 +9,26 @@ namespace AssetRipper.Conversions.UnityCrunch.GlobalVariables;
 [CleanName("String")]
 internal static partial class String_bkvqbi
 {
-	public unsafe static InlineArray33_SByte* __pointer;
+	[FixedAddressValueType]
+	private static InlineArray33_SByte __value;
 
-	public unsafe static InlineArray33_SByte Value
+	public unsafe static InlineArray33_SByte* Pointer => unchecked((InlineArray33_SByte*)Unsafe.AsPointer(ref __value));
+
+	public static InlineArray33_SByte Value
 	{
 		get
 		{
-			return *__pointer;
+			return __value;
 		}
 		set
 		{
-			*__pointer = value;
+			__value = value;
 		}
 	}
 
 	unsafe static String_bkvqbi()
 	{
-		__pointer = unchecked((InlineArray33_SByte*)PointerIndices.Register(NativeMemoryHelper.Allocate(sizeof(InlineArray33_SByte))));
 		Value = InlineArrayHelper.Create<InlineArray33_SByte, byte>("%s(%u): Assertion failure: \"%s\"\n\0"u8);
+		PointerIndices.Register(Pointer);
 	}
 }

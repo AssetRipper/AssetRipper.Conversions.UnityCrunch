@@ -30,7 +30,7 @@ internal static partial class crnd_validate_file
 			{
 				return false;
 			}
-			if ((ushort)crc16.Invoke(len: (int)checked(unchecked((uint)crn_packed_uint_2_ToUInt32.Invoke(&((crnd_crn_header*)ptr)->m_header_size)) - unchecked((long)(&((crnd_crn_header*)ptr)->m_data_size) - (long)ptr)), pBuf: &((crnd_crn_header*)ptr)->m_data_size, crc: 0) != crn_packed_uint_2_ToUInt32.Invoke(&((crnd_crn_header*)ptr)->m_header_crc16))
+			if ((ushort)crc16.Invoke(len: (int)((uint)crn_packed_uint_2_ToUInt32.Invoke(&((crnd_crn_header*)ptr)->m_header_size) - ((long)(&((crnd_crn_header*)ptr)->m_data_size) - (long)ptr)), pBuf: &((crnd_crn_header*)ptr)->m_data_size, crc: 0) != crn_packed_uint_2_ToUInt32.Invoke(&((crnd_crn_header*)ptr)->m_header_crc16))
 			{
 				return false;
 			}

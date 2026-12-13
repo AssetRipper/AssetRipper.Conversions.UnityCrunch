@@ -17,7 +17,7 @@ internal static partial class decode_alpha_endpoints
 	{
 		StackFrame startFrame = StackFrameList.Current.New<LocalVariables>();
 		LocalVariables* localsPointer = startFrame.GetLocalsPointer<LocalVariables>();
-		localsPointer->field_0 = default(crnd_static_huffman_data_model);
+		localsPointer->field_0 = default;
 		unchecked
 		{
 			int num = crn_packed_uint_2_ToUInt32.Invoke(&((crnd_crn_header*)((crnd_crn_unpacker*)@this)->m_pHeader)->m_alpha_endpoints.m_num);

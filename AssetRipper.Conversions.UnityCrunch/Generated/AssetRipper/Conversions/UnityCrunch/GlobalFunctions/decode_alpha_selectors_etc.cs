@@ -21,8 +21,8 @@ internal static partial class decode_alpha_selectors_etc
 	{
 		StackFrame startFrame = StackFrameList.Current.New<LocalVariables>();
 		LocalVariables* localsPointer = startFrame.GetLocalsPointer<LocalVariables>();
-		localsPointer->field_0 = default(crnd_static_huffman_data_model);
-		localsPointer->field_1 = default(InlineArray8_SByte);
+		localsPointer->field_0 = default;
+		localsPointer->field_1 = default;
 		unchecked
 		{
 			start_decoding.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, buf_size: crn_packed_uint_3_ToUInt32.Invoke(&((crnd_crn_header*)((crnd_crn_unpacker*)@this)->m_pHeader)->m_alpha_selectors.m_size), pBuf: (byte*)((crnd_crn_unpacker*)@this)->m_pData + (uint)crn_packed_uint_3_ToUInt32.Invoke(&((crnd_crn_header*)((crnd_crn_unpacker*)@this)->m_pHeader)->m_alpha_selectors.m_ofs));
@@ -34,15 +34,20 @@ internal static partial class decode_alpha_selectors_etc
 				int num = crn_packed_uint_2_ToUInt32.Invoke(&((crnd_crn_header*)((crnd_crn_unpacker*)@this)->m_pHeader)->m_alpha_selectors.m_num);
 				if (ExceptionInfo.Current == null)
 				{
-					resize_9ubjj8.Invoke(alpha_selectors, num * 6);
+					bool flag = resize_9ubjj8.Invoke(alpha_selectors, num * 6 + 1);
 					if (ExceptionInfo.Current == null)
 					{
-						llvm_memset_p0_i64.Invoke(&localsPointer->field_1, 0, 8L, isVolatile: false);
-						void* ptr = begin.Invoke(&((crnd_crn_unpacker*)@this)->m_alpha_selectors);
-						int num2 = 0;
-						while (true)
+						bool flag2;
+						if (!flag)
 						{
-							if ((uint)num2 < (uint)size_g72hpe.Invoke(&((crnd_crn_unpacker*)@this)->m_alpha_selectors))
+							flag2 = false;
+						}
+						else
+						{
+							llvm_memset_p0_i64.Invoke(&localsPointer->field_1, 0, 8L, isVolatile: false);
+							void* ptr = begin.Invoke(&((crnd_crn_unpacker*)@this)->m_alpha_selectors);
+							int num2 = 0;
+							while ((uint)num2 < (uint)(size_g72hpe.Invoke(&((crnd_crn_unpacker*)@this)->m_alpha_selectors) - 1))
 							{
 								int num3 = 0;
 								for (int i = 0; (uint)i < 16u; i++)
@@ -57,7 +62,7 @@ internal static partial class decode_alpha_selectors_etc
 										int num5 = decode.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, &localsPointer->field_0);
 										if (ExceptionInfo.Current != null)
 										{
-											goto end_IL_012b;
+											goto IL_0353;
 										}
 										sbyte* ptr2 = (sbyte*)(&localsPointer->field_1) + (uint)(i >>> 1);
 										num4 = (byte)(*ptr2 = (sbyte)((byte)(*ptr2) ^ num5));
@@ -66,66 +71,61 @@ internal static partial class decode_alpha_selectors_etc
 									sbyte b = (sbyte)(num3 & 7);
 									if ((byte)b <= 3)
 									{
-										b = (sbyte)checked(3 - unchecked((byte)b));
+										b = (sbyte)(3 - (byte)b);
 									}
 									sbyte b2 = (sbyte)(3 * (i + 1));
 									sbyte b3 = (sbyte)((byte)b2 >> 3);
 									sbyte b4 = (sbyte)((byte)b2 & 7);
-									int num6 = (byte)b << checked(8 - unchecked((byte)b4));
+									int num6 = (byte)b << 8 - (byte)b4;
 									sbyte* ptr3 = (sbyte*)ptr + (byte)b3;
 									*ptr3 = (sbyte)((byte)(*ptr3) | num6);
 									if ((byte)b4 < 3)
 									{
 										int num7 = (byte)b >> (int)(byte)b4;
-										sbyte* ptr4 = (sbyte*)ptr + checked(unchecked((byte)b3) - 1);
+										sbyte* ptr4 = (sbyte*)ptr + ((byte)b3 - 1);
 										*ptr4 = (sbyte)((byte)(*ptr4) | num7);
 									}
 									b2 = (sbyte)((byte)b2 + 9 * ((i & 3) - (i >>> 2)));
 									b3 = (sbyte)((byte)b2 >> 3);
 									b4 = (sbyte)((byte)b2 & 7);
-									int num8;
-									sbyte* ptr5;
-									checked
-									{
-										num8 = unchecked((byte)b) << 8 - unchecked((byte)b4);
-										ptr5 = unchecked((sbyte*)ptr) + (unchecked((byte)b3) + 6);
-									}
+									int num8 = (byte)b << 8 - (byte)b4;
+									sbyte* ptr5 = (sbyte*)ptr + ((byte)b3 + 6);
 									*ptr5 = (sbyte)((byte)(*ptr5) | num8);
 									if ((byte)b4 < 3)
 									{
 										int num9 = (byte)b >> (int)(byte)b4;
-										sbyte* ptr6 = (sbyte*)ptr + checked(unchecked((byte)b3) + 5);
+										sbyte* ptr6 = (sbyte*)ptr + ((byte)b3 + 5);
 										*ptr6 = (sbyte)((byte)(*ptr6) | num9);
 									}
 								}
 								num2 += 6;
 								ptr = (byte*)ptr + 12;
-								continue;
 							}
 							stop_decoding.Invoke(&((crnd_crn_unpacker*)@this)->m_codec);
-							static_huffman_data_model_Destructor.Invoke(&localsPointer->field_0);
-							if (ExceptionInfo.Current != null)
-							{
-								return false;
-							}
-							StackFrameList.Current.Clear(startFrame);
-							return true;
-							continue;
-							end_IL_012b:
-							break;
+							flag2 = true;
 						}
+						static_huffman_data_model_Destructor.Invoke(&localsPointer->field_0);
+						if (ExceptionInfo.Current != null)
+						{
+							return false;
+						}
+						bool result = flag2;
+						StackFrameList.Current.Clear(startFrame);
+						return result;
 					}
 				}
 			}
-			ExceptionInfo current = ExceptionInfo.Current;
-			ExceptionInfo.Current = null;
-			static_huffman_data_model_Destructor.Invoke(&localsPointer->field_0);
-			if (ExceptionInfo.Current != null)
-			{
-				return false;
-			}
-			ExceptionInfo.Current = current;
+			goto IL_0353;
+		}
+		IL_0353:
+		ExceptionInfo current = ExceptionInfo.Current;
+		ExceptionInfo.Current = null;
+		static_huffman_data_model_Destructor.Invoke(&localsPointer->field_0);
+		if (ExceptionInfo.Current != null)
+		{
 			return false;
 		}
+		ExceptionInfo.Current = current;
+		return false;
 	}
 }

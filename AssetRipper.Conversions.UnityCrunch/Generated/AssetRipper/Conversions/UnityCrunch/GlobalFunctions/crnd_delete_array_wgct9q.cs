@@ -18,7 +18,7 @@ internal static partial class crnd_delete_array_wgct9q
 				int num = *(int*)((byte*)p + -4);
 				if (num == 0 || num != (*(int*)((byte*)p + -8) ^ -1))
 				{
-					crnd_assert.Invoke(String_576cmw.__pointer, String_vvx8bt.__pointer, 347);
+					crnd_assert.Invoke(String_576cmw.Pointer, String_vvx8bt.Pointer, 347);
 				}
 				destruct_array_yfmkw8.Invoke(p, num);
 				crnd_free.Invoke((byte*)p + -8);

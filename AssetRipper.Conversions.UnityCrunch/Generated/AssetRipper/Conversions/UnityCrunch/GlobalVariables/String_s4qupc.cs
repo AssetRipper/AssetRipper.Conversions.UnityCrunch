@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using AssetRipper.Conversions.UnityCrunch.Helpers;
 using AssetRipper.Conversions.UnityCrunch.InlineArrays;
 
@@ -8,23 +9,26 @@ namespace AssetRipper.Conversions.UnityCrunch.GlobalVariables;
 [CleanName("String")]
 internal static partial class String_s4qupc
 {
-	public unsafe static InlineArray44_SByte* __pointer;
+	[FixedAddressValueType]
+	private static InlineArray44_SByte __value;
 
-	public unsafe static InlineArray44_SByte Value
+	public unsafe static InlineArray44_SByte* Pointer => unchecked((InlineArray44_SByte*)Unsafe.AsPointer(ref __value));
+
+	public static InlineArray44_SByte Value
 	{
 		get
 		{
-			return *__pointer;
+			return __value;
 		}
 		set
 		{
-			*__pointer = value;
+			__value = value;
 		}
 	}
 
 	unsafe static String_s4qupc()
 	{
-		__pointer = unchecked((InlineArray44_SByte*)PointerIndices.Register(NativeMemoryHelper.Allocate(sizeof(InlineArray44_SByte))));
 		Value = InlineArrayHelper.Create<InlineArray44_SByte, byte>("(len >= 1) && (len <= cMaxExpectedCodeSize)\0"u8);
+		PointerIndices.Register(Pointer);
 	}
 }

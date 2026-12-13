@@ -16,7 +16,7 @@ internal static partial class vector_unsigned_char_Operator_ggxbum
 		{
 			if ((uint)i >= (uint)((crnd_vector_uksit8*)@this)->m_size)
 			{
-				crnd_assert.Invoke(String_jh2584.__pointer, String_vvx8bt.__pointer, 590);
+				crnd_assert.Invoke(String_jh2584.Pointer, String_vvx8bt.Pointer, 590);
 			}
 			return (byte*)((crnd_vector_uksit8*)@this)->m_p + (uint)i;
 		}

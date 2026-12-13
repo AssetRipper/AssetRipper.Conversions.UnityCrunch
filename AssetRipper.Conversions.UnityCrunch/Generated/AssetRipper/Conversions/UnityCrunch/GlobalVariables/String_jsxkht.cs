@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using AssetRipper.Conversions.UnityCrunch.Helpers;
 using AssetRipper.Conversions.UnityCrunch.InlineArrays;
 
@@ -8,23 +9,26 @@ namespace AssetRipper.Conversions.UnityCrunch.GlobalVariables;
 [CleanName("String")]
 internal static partial class String_jsxkht
 {
-	public unsafe static InlineArray43_SByte* __pointer;
+	[FixedAddressValueType]
+	private static InlineArray43_SByte __value;
 
-	public unsafe static InlineArray43_SByte Value
+	public unsafe static InlineArray43_SByte* Pointer => unchecked((InlineArray43_SByte*)Unsafe.AsPointer(ref __value));
+
+	public static InlineArray43_SByte Value
 	{
 		get
 		{
-			return *__pointer;
+			return __value;
 		}
 		set
 		{
-			*__pointer = value;
+			__value = value;
 		}
 	}
 
 	unsafe static String_jsxkht()
 	{
-		__pointer = unchecked((InlineArray43_SByte*)PointerIndices.Register(NativeMemoryHelper.Allocate(sizeof(InlineArray43_SByte))));
 		Value = InlineArrayHelper.Create<InlineArray43_SByte, byte>("(x < cDXTBlockSize) && (y < cDXTBlockSize)\0"u8);
+		PointerIndices.Register(Pointer);
 	}
 }

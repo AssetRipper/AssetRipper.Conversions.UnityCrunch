@@ -8,7 +8,7 @@ namespace AssetRipper.Conversions.UnityCrunch.Enumerations;
 public enum Enum_yqz7zz
 {
 	cSigned = 0,
-	cFloat = 0,
-	cMin = 0,
+	cFloat = cSigned,
+	cMin = cSigned,
 	cMax = -1
 }

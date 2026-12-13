@@ -58,6 +58,30 @@ internal static partial class NumericHelper
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static T FShL<T>(T x, T y, T z) where T : unmanaged, IShiftOperators<T, int, T>, IBitwiseOperators<T, T, T>
+	{
+		int num;
+		unchecked
+		{
+			num = ConvertToInt32(z) % checked(Unsafe.SizeOf<T>() * 8);
+		}
+		int num2 = Unsafe.SizeOf<T>() * 8 - num;
+		return (x << num) | (y >>> num2);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static T FShR<T>(T x, T y, T z) where T : unmanaged, IShiftOperators<T, int, T>, IBitwiseOperators<T, T, T>
+	{
+		int num;
+		unchecked
+		{
+			num = ConvertToInt32(z) % checked(Unsafe.SizeOf<T>() * 8);
+		}
+		int num2 = Unsafe.SizeOf<T>() * 8 - num;
+		return (x >>> num) | (y << num2);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool IsOrdered<T>(T x, T y) where T : INumberBase<T>
 	{
 		return !IsUnordered(x, y);
@@ -199,7 +223,7 @@ internal static partial class NumericHelper
 			{
 				return (T)(object)(UInt128)x;
 			}
-			return default(T);
+			return default;
 		}
 	}
 
@@ -586,7 +610,7 @@ internal static partial class NumericHelper
 		{
 			return (T)(object)BinaryPrimitives.ReverseEndianness((UInt128)(object)x);
 		}
-		return default(T);
+		return default;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -722,8 +746,20 @@ internal static partial class NumericHelper
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static T CtTz<T>(T x) where T : IBinaryInteger<T>
+	{
+		return T.TrailingZeroCount(x);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static T Pow<T>(T x, T y) where T : IPowerFunctions<T>
 	{
 		return T.Pow(x, y);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static T FMulAdd<T>(T x, T y, T z) where T : IFloatingPointIeee754<T>
+	{
+		return T.FusedMultiplyAdd(x, y, z);
 	}
 }

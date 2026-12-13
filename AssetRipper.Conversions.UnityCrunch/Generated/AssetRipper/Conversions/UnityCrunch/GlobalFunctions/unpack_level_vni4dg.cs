@@ -22,7 +22,7 @@ internal static partial class unpack_level_vni4dg
 			}
 			if ((uint)num2 <= (uint)num)
 			{
-				crnd_assert.Invoke(String_zazx7v.__pointer, String_vvx8bt.__pointer, 2982);
+				crnd_assert.Invoke(String_zazx7v.Pointer, String_vvx8bt.Pointer, 2982);
 			}
 			bool result = unpack_level_u9ch6s.Invoke(@this, (byte*)((crnd_crn_unpacker*)@this)->m_pData + (uint)num, num2 - num, pDst, dst_size_in_bytes, row_pitch_in_bytes, level_index);
 			if (ExceptionInfo.Current != null)

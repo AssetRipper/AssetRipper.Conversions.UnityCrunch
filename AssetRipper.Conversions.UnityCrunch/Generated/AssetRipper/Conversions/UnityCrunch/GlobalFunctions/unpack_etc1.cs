@@ -22,9 +22,9 @@ internal static partial class unpack_etc1
 	{
 		StackFrame startFrame = StackFrameList.Current.New<LocalVariables>();
 		LocalVariables* localsPointer = startFrame.GetLocalsPointer<LocalVariables>();
-		localsPointer->field_0 = default(InlineArray4_SByte);
-		localsPointer->field_1 = default(InlineArray4_SByte);
-		localsPointer->field_2 = default(InlineArray4_SByte);
+		localsPointer->field_0 = default;
+		localsPointer->field_1 = default;
+		localsPointer->field_2 = default;
 		unchecked
 		{
 			int num = size_878nzu.Invoke(&((crnd_crn_unpacker*)@this)->m_color_endpoints);
@@ -51,7 +51,7 @@ internal static partial class unpack_etc1
 					int num8 = 0;
 					while ((uint)num8 < (uint)num2)
 					{
-						b = (((b & 1) == 1 && (uint)num8 < (uint)output_width) ? ((sbyte)1) : ((sbyte)0));
+						b = ((b != 0 && (uint)num8 < (uint)output_width) ? ((sbyte)1) : ((sbyte)0));
 						void* ptr2 = vector_struct_crnd_crn_unpacker_block_buffer_element_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_block_buffer, num8 << 1);
 						sbyte b2;
 						if ((num7 & 1) != 0)
@@ -103,22 +103,19 @@ internal static partial class unpack_etc1
 						((crnd_crn_unpacker_block_buffer_element*)vector_struct_crnd_crn_unpacker_block_buffer_element_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_block_buffer, (num8 << 1) | 1))->color_endpoint_index = (short)num5;
 						int num12 = *(int*)vector_unsigned_int_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_color_endpoints, num5);
 						*(int*)(&localsPointer->field_2) = num12;
-						if ((b & 1) == 1)
+						if (b != 0)
 						{
 							int num13 = ((byte)b2 >> 1) ^ 1;
 							int num14 = 1;
 							int num15 = 0;
 							while (num14 != 0 && (uint)num15 < 3u)
 							{
-								checked
-								{
-									num14 = ((unchecked((byte)((sbyte*)(&localsPointer->field_1))[(uint)num15]) + 3 >= unchecked((byte)((sbyte*)(&localsPointer->field_2))[(uint)num15]) && unchecked((byte)((sbyte*)(&localsPointer->field_2))[(uint)num15]) + 4 >= unchecked((byte)((sbyte*)(&localsPointer->field_1))[(uint)num15])) ? num14 : 0);
-								}
+								num14 = (((byte)((sbyte*)(&localsPointer->field_1))[(uint)num15] + 3 >= (byte)((sbyte*)(&localsPointer->field_2))[(uint)num15] && (byte)((sbyte*)(&localsPointer->field_2))[(uint)num15] + 4 >= (byte)((sbyte*)(&localsPointer->field_1))[(uint)num15]) ? num14 : 0);
 								num15++;
 							}
 							for (int j = 0; (uint)j < 3u; j++)
 							{
-								int num16 = ((num14 == 0) ? ((((byte)((sbyte*)(&localsPointer->field_1))[(uint)j] << 3) & 0xF0) | ((byte)((sbyte*)(&localsPointer->field_2))[(uint)j] >> 1)) : (((byte)((sbyte*)(&localsPointer->field_1))[(uint)j] << 3) | (checked(unchecked((byte)((sbyte*)(&localsPointer->field_2))[(uint)j]) - unchecked((byte)((sbyte*)(&localsPointer->field_1))[(uint)j])) & 7)));
+								int num16 = ((num14 == 0) ? ((((byte)((sbyte*)(&localsPointer->field_1))[(uint)j] << 3) & 0xF0) | ((byte)((sbyte*)(&localsPointer->field_2))[(uint)j] >> 1)) : (((byte)((sbyte*)(&localsPointer->field_1))[(uint)j] << 3) | (((byte)((sbyte*)(&localsPointer->field_2))[(uint)j] - (byte)((sbyte*)(&localsPointer->field_1))[(uint)j]) & 7)));
 								((sbyte*)(&localsPointer->field_0))[(uint)j] = (sbyte)num16;
 							}
 							sbyte b4 = (sbyte)(((byte)((sbyte*)(&localsPointer->field_1))[3] << 5) | ((byte)((sbyte*)(&localsPointer->field_2))[3] << 2) | (num14 << 1) | num13);

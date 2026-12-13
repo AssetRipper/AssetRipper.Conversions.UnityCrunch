@@ -13,7 +13,7 @@ internal static partial class pack_endpoints_7af822
 	{
 		if (unchecked((uint)lo > 255u || (uint)hi > 255u))
 		{
-			crnd_assert.Invoke(String_57w95k.__pointer, String_vvx8bt.__pointer, 2924);
+			crnd_assert.Invoke(String_57w95k.Pointer, String_vvx8bt.Pointer, 2924);
 		}
 		return lo | (hi << 8);
 	}

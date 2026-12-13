@@ -30,7 +30,7 @@ internal static partial class crnd_get_crn_format_bits_per_texel
 		case 14:
 			return 8;
 		default:
-			crnd_assert.Invoke(String_ak4am9.__pointer, String_vvx8bt.__pointer, 2165);
+			crnd_assert.Invoke(String_ak4am9.Pointer, String_vvx8bt.Pointer, 2165);
 			return 0;
 		}
 	}

@@ -1,10 +1,19 @@
+using System.Runtime.CompilerServices;
+
 namespace AssetRipper.Conversions.UnityCrunch.Helpers;
 
-internal unsafe partial struct StackFrame(int index, int size)
+internal partial struct StackFrame
 {
-	internal readonly int Index = index;
+	internal readonly int Index;
 
-	private unsafe void* Locals = ((size > 0) ? NativeMemoryHelper.Allocate(size) : null);
+	private unsafe void* Locals;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private unsafe StackFrame(int index, int size)
+	{
+		Index = index;
+		Locals = ((size > 0) ? NativeMemoryHelper.Allocate(size) : null);
+	}
 
 	internal unsafe void FreeLocals()
 	{

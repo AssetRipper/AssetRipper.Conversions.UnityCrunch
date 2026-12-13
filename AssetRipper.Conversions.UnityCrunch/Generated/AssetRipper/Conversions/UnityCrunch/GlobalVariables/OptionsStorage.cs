@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using AssetRipper.Conversions.UnityCrunch.Helpers;
 
 namespace AssetRipper.Conversions.UnityCrunch.GlobalVariables;
@@ -6,23 +7,30 @@ namespace AssetRipper.Conversions.UnityCrunch.GlobalVariables;
 [DemangledName("unsigned __int64 `extern \"C\" __local_stdio_printf_options'::`2'::_OptionsStorage")]
 internal static partial class OptionsStorage
 {
-	public unsafe static long* __pointer;
+	private partial struct __WrapperType
+	{
+		public long __value;
+	}
 
-	public unsafe static long Value
+	[FixedAddressValueType]
+	private static __WrapperType __value;
+
+	public unsafe static long* Pointer => unchecked((long*)Unsafe.AsPointer(ref __value));
+
+	public static long Value
 	{
 		get
 		{
-			return *__pointer;
+			return __value.__value;
 		}
 		set
 		{
-			*__pointer = value;
+			__value.__value = value;
 		}
 	}
 
 	unsafe static OptionsStorage()
 	{
-		__pointer = unchecked((long*)PointerIndices.Register(NativeMemoryHelper.Allocate(sizeof(long))));
-		Value = 0L;
+		PointerIndices.Register(Pointer);
 	}
 }

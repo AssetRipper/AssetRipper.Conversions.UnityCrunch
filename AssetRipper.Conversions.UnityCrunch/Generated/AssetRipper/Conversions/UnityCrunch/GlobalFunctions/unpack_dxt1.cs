@@ -36,7 +36,7 @@ internal static partial class unpack_dxt1
 					int num7 = 0;
 					while ((uint)num7 < (uint)num2)
 					{
-						b2 = (((b2 & 1) == 1 && (uint)num7 < (uint)output_width) ? ((sbyte)1) : ((sbyte)0));
+						b2 = ((b2 != 0 && (uint)num7 < (uint)output_width) ? ((sbyte)1) : ((sbyte)0));
 						if ((num6 & 1) == 0 && (num7 & 1) == 0)
 						{
 							b = (sbyte)decode.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, &((crnd_crn_unpacker*)@this)->m_reference_encoding_dm);
@@ -72,7 +72,7 @@ internal static partial class unpack_dxt1
 							num5 = (ushort)((crnd_crn_unpacker_block_buffer_element*)ptr2)->color_endpoint_index;
 						}
 						int i2 = decode.Invoke(&((crnd_crn_unpacker*)@this)->m_codec, &((crnd_crn_unpacker*)@this)->m_selector_delta_dm);
-						if ((b2 & 1) == 1)
+						if (b2 != 0)
 						{
 							*(int*)ptr = *(int*)vector_unsigned_int_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_color_endpoints, num5);
 							((int*)ptr)[1] = *(int*)vector_unsigned_int_Operator.Invoke(&((crnd_crn_unpacker*)@this)->m_color_selectors, i2);

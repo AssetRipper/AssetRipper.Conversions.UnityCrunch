@@ -75,7 +75,7 @@ internal static partial class IntrinsicFunctions
 					CatchableTypeArray* pointer = (CatchableTypeArray*)PointerIndices.GetPointer(CatchableTypeArrayIndex);
 					if (pointer == null || pointer->Count <= 0)
 					{
-						return default(ReadOnlySpan<CatchableType>);
+						return default;
 					}
 					return new ReadOnlySpan<CatchableType>((void*)checked(unchecked((nuint)pointer) + (nuint)4u), pointer->Count);
 				}
@@ -129,18 +129,89 @@ internal static partial class IntrinsicFunctions
 
 	private static readonly ConcurrentStack<nint> atexitFunctions = new ConcurrentStack<nint>();
 
+	private static readonly long StartTicks = Environment.TickCount64;
+
+	private unsafe static void* StandardInput => unchecked((void*)(nuint)1u);
+
+	private unsafe static void* StandardOutput => unchecked((void*)(nuint)2u);
+
+	private unsafe static void* StandardError => unchecked((void*)(nuint)3u);
+
+	[MangledName("llvm.experimental.noalias.scope.decl")]
+	public static void DoNothing(object parameter)
+	{
+	}
+
 	[MangledName("puts")]
-	public unsafe static int PutString(sbyte* P_0)
+	public unsafe static int PutString(sbyte* str)
 	{
 		try
 		{
-			Console.WriteLine(Marshal.PtrToStringAnsi((nint)P_0));
-			return 0;
+			string text = Marshal.PtrToStringAnsi((nint)str);
+			Console.WriteLine(text);
+			return text?.Length ?? 0;
 		}
 		catch
 		{
 			return -1;
 		}
+	}
+
+	[MangledName("fputs")]
+	public unsafe static int PutString(sbyte* str, void* file)
+	{
+		try
+		{
+			string text = Marshal.PtrToStringAnsi((nint)str);
+			if (file == StandardOutput)
+			{
+				Console.Write(text);
+			}
+			else
+			{
+				if (file != StandardError)
+				{
+					return -1;
+				}
+				Console.Error.Write(text);
+			}
+			return text?.Length ?? 0;
+		}
+		catch
+		{
+			return -1;
+		}
+	}
+
+	[MangledName("__stdio_common_vfprintf")]
+	public unsafe static int __stdio_common_vfprintf(long options, void* stream, void* format, void* locale, void* argList)
+	{
+		throw new NotSupportedException("C++ string formatting is not supported.");
+	}
+
+	[MangledName("__stdio_common_vsprintf_s")]
+	public unsafe static int __stdio_common_vsprintf_s(long options, void* buffer, long bufferLength, void* format, void* locale, void* argList)
+	{
+		throw new NotSupportedException("C++ string formatting is not supported.");
+	}
+
+	[MangledName("__acrt_iob_func")]
+	public unsafe static void* GetSystemStream(int identifier)
+	{
+		if (1 == 0)
+		{
+		}
+		void* result = identifier switch
+		{
+			0 => StandardInput, 
+			1 => StandardOutput, 
+			2 => StandardError, 
+			_ => null, 
+		};
+		if (1 == 0)
+		{
+		}
+		return result;
 	}
 
 	[MangledName("_wassert")]
@@ -166,6 +237,13 @@ internal static partial class IntrinsicFunctions
 		throw new FatalException("Terminate");
 	}
 
+	[DoesNotReturn]
+	[MangledName("exit")]
+	public static void Exit(int exitCode)
+	{
+		Environment.Exit(exitCode);
+	}
+
 	[MangledName("atexit")]
 	public unsafe static int AtExit(delegate*<void> func)
 	{
@@ -177,7 +255,7 @@ internal static partial class IntrinsicFunctions
 				{
 					if (atexitFunctions.IsEmpty)
 					{
-						AppDomain.CurrentDomain.ProcessExit += delegate
+						AppDomain.CurrentDomain.ProcessExit += (object? _, EventArgs _) =>
 						{
 							nint result;
 							while (atexitFunctions.TryPop(out result))
@@ -338,7 +416,7 @@ internal static partial class IntrinsicFunctions
 			return 0L;
 		}
 		long num = 0L;
-		while (*str != 0)
+		while (*str != '\0')
 		{
 			num++;
 			unchecked
@@ -496,6 +574,21 @@ internal static partial class IntrinsicFunctions
 			return 0;
 		}
 		return int.Parse(utf8Text, CultureInfo.InvariantCulture);
+	}
+
+	[MangledName("sqrt")]
+	public static double Sqrt(double d)
+	{
+		return double.Sqrt(d);
+	}
+
+	[MangledName("clock")]
+	public static int Clock()
+	{
+		unchecked
+		{
+			return (int)checked(Environment.TickCount64 - StartTicks);
+		}
 	}
 
 	[MangledName("memcmp")]

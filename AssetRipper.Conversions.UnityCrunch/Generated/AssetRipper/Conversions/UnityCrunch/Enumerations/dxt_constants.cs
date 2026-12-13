@@ -10,10 +10,10 @@ public enum dxt_constants
 	cDXTBlockSize = 4,
 	cDXT1BytesPerBlock = 8,
 	cDXT5NBytesPerBlock = 16,
-	cDXT1SelectorBits = 2,
-	cDXT1SelectorValues = 4,
+	cDXT1SelectorBits = cDXTBlockShift,
+	cDXT1SelectorValues = cDXTBlockSize,
 	cDXT1SelectorMask = 3,
-	cDXT5SelectorBits = 3,
-	cDXT5SelectorValues = 8,
+	cDXT5SelectorBits = cDXT1SelectorMask,
+	cDXT5SelectorValues = cDXT1BytesPerBlock,
 	cDXT5SelectorMask = 7
 }

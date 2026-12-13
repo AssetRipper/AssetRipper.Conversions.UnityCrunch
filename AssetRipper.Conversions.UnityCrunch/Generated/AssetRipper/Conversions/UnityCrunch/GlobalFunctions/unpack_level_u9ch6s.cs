@@ -118,7 +118,7 @@ internal static partial class unpack_level_u9ch6s
 			default:
 				return false;
 			}
-			if ((b & 1) != 1)
+			if (b == 0)
 			{
 				return false;
 			}

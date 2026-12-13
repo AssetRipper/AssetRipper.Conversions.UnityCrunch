@@ -18,7 +18,7 @@ internal static partial class compute_max_mips
 		int num3 = 1;
 		unchecked
 		{
-			while (((uint)num2 <= 1u) ? ((uint)num > 1u) : true)
+			while ((((uint)num2 <= 1u) ? (((uint)num > 1u) ? 1 : 0) : (-1)) != 0)
 			{
 				num2 >>>= 1;
 				num >>>= 1;

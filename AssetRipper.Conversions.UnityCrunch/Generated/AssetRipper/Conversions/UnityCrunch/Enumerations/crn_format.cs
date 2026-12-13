@@ -8,7 +8,7 @@ public enum crn_format
 {
 	cCRNFmtInvalid = -1,
 	cCRNFmtDXT1 = 0,
-	cCRNFmtFirstValid = 0,
+	cCRNFmtFirstValid = cCRNFmtDXT1,
 	cCRNFmtDXT3 = 1,
 	cCRNFmtDXT5 = 2,
 	cCRNFmtDXT5_CCxY = 3,
@@ -24,5 +24,5 @@ public enum crn_format
 	cCRNFmtETC1S = 13,
 	cCRNFmtETC2AS = 14,
 	cCRNFmtTotal = 15,
-	cCRNFmtForceDWORD = -1
+	cCRNFmtForceDWORD = cCRNFmtInvalid
 }
